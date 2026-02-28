@@ -1,0 +1,163 @@
+/* ===========================
+   Reset & Base
+=========================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #fafafa;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===========================
+   Sidebar
+=========================== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 70px;
+  background: #ffffff;
+  border-right: 1px solid #dbdbdb;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0;
+  overflow: hidden;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 100;
+}
+
+.sidebar:hover {
+  width: 240px;
+}
+
+/* ===========================
+   Logo Area
+=========================== */
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px 20px;
+  min-height: 60px;
+  white-space: nowrap;
+}
+
+.logo-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  color: #000;
+}
+
+.logo-text {
+  font-size: 20px;
+  font-weight: 600;
+  color: #000;
+  letter-spacing: -0.5px;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.25s ease 0.05s, transform 0.25s ease 0.05s;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidebar:hover .logo-text {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ===========================
+   Nav List
+=========================== */
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  padding: 0 8px;
+}
+
+.nav-item {
+  width: 100%;
+}
+
+/* ===========================
+   Nav Link
+=========================== */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #000;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+  position: relative;
+}
+
+.nav-link:hover {
+  background: #f0f0f0;
+}
+
+.nav-link svg {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  color: #000;
+}
+
+/* ===========================
+   Nav Labels
+=========================== */
+.nav-label {
+  font-size: 15px;
+  font-weight: 400;
+  color: #000;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.25s ease 0.05s, transform 0.25s ease 0.05s;
+  overflow: hidden;
+}
+
+.sidebar:hover .nav-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ===========================
+   Footer (More)
+=========================== */
+.sidebar-footer {
+  padding: 0 8px 12px;
+}
+
+.sidebar-footer .nav-link {
+  border-radius: 12px;
+}
+
+/* ===========================
+   Main Content
+=========================== */
+.main-content {
+  margin-left: 70px;
+  padding: 60px 40px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 15px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
